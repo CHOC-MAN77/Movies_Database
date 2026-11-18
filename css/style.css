@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #061018;
+    color: white;
+}
+
+html, body {
+    height: 100%;
+}
+
+.header{
+    background-color: #020b12;
+    border-bottom: 1px solid black;
+    color: white;
+    display: flex;
+    padding: 10px;
+    align-content: center;
+    justify-content: space-around;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo img{
+    width: 130px;
+    height: auto;
+    display: block;
+}
+
+.logo a {
+    justify-content: center;
+    align-content: center;
+}
+
+.nav-link{
+    align-self: center;
+    color: white; 
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.nav-link:hover{
+    color: red;
+}
+
+.hero_section{
+    background-image: url(/img/Cinéma.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover; 
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 20px;
+}
+
+.hero_section h1{
+    padding-top: 30px;
+    font-size: 70px;
+    color: white;
+    font-weight: 600;
+}
+
+.hero_section h1 span{
+    color: red;
+}
+
+.hero_section p{
+    color: white;
+    font-weight: 200;
+    font-size: 30px;
+}
+
+.hero_section a{
+    color: white;
+    text-decoration: none;
+
+    border: none;
+    border-radius: 18px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 10px 10px;
+}
+
+
+.btn-hero:hover{
+    background-color: orangered;
+}
+
+footer{
+    display: grid;
+    grid-template: 1fr 1fr / 0.5fr 1fr 0.5fr;
+    background-color: black;
+    padding-top: 20px;
+    margin-top: auto;
+}
+
+.footer-logo img{
+    width: 130px;
+    height: auto;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+}
+
+.page-link{
+    color: white; 
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.page-link:hover{
+    color: orange;
+}
+
+.footer-links{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.footer-reseau {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-reseau, .footer-logo {
+    justify-content: center;
+}
+
+.footer-reseau a{
+    color: white;
+    font-size: 20px;
+    margin: 5px;
+    text-decoration: none;
+}
+
+
+.footer-bottom{
+    grid-column: 1/4;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+}
