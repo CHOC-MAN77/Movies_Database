@@ -1,48 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="stylesheet" href="/css/style.css">
-    <title>Document</title>
-</head>
-<body>
-    <?include_once("./header.php"); ?>
 
-    <section class="hero_section">
-        <h1>Vivez la magie du <br><span>grand écran.</span></h1>
+    <?php require("./includes/header.php"); 
+    require ("./includes/db.php");
 
-        <p>
-            Le point de rendez-vous de ceux qui aiment le septième art.
-        </p>
-
-        <a href="./search.html" class="btn-hero">
-            Voir les films
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
+    $pdo = getDbConnection();
+    $films = $pdo->query('SELECT id, title, price, image FROM movies ORDER BY id DESC LIMIT 7')->fetchAll();
+    ?>
+    
+    <section class="presentation">
+        <h1>Bienvenue sur CinéVillage</h1>
+        <p>Achetez vos films en ligne et découvrez notre catalogue d'action et de drame.</p>
     </section>
 
-    <main id="tendance">
-        <section class="tendance">
-            <h2>Films tendance</h2>
-
-            <div class="films_tendances">
-                <!-- Liste de 3 films tendances en 2026 -->
-            </div>
-
-        </section>
-
-        <section class="plusDeFilms2026">
-            <h2>Plus de films 2026</h2>
-
-            <div id="liste-2026">
-
-            </div>
-            <button id="charger_plus">Charger plus de films</button>
-        </section>
-        <?include_once("./footer.php"); ?>
-    </main>
+<section>
+    <h2>Derniers ajouts</h2>
     
-</body>
-</html>
+    <div class="films">
+        <?php foreach ($films as $film): ?>
+            <article class="film">
+                <a href="movie.php?id=<?= $film['id'] ?>">
+                    <img src="images/<?= htmlspecialchars($film['image']) ?>" alt="<?= htmlspecialchars($film['title']) ?>">
+                    <h3><?= htmlspecialchars($film['title']) ?></h3>
+                </a>
+                <p><?= number_format($film['price'], 2, ',', ' ') ?> €</p>
+                <form action="cart_add.php" method="post">
+                    <input type="hidden" name="movie_id" value="<?= $film['id'] ?>">
+                    <button type="submit">Ajouter au panier</button>
+                </form>
+            </article>
+        <?php endforeach; ?>
+    </div>
+</section>
+
+        
+        <?php require("./includes/footer.php"); ?>
