@@ -8,8 +8,8 @@
 
     <div class="footer-links">
         <a class="page-link" href="index.php">Accueil</a>
-        <a class="page-link" href="category.php?id=1">Action</a>
-        <a class="page-link" href="category.php?id=2">Drame</a>
+        <a class="page-link" href="categories.php?id=1">Action</a>
+        <a class="page-link" href="categories.php?id=2">Drame</a>
     </div>
 
     <div class="footer-bottom">

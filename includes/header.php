@@ -21,23 +21,23 @@ $estConnecte = isset($_SESSION['user_id']);
 
     <nav class="nav">
         <a href="index.php">Accueil</a>
-        <a href="category.php?id=1">Action</a>
-        <a href="category.php?id=2">Drame</a>
+        <a href="categories.php?id=1">Action</a>
+        <a href="categories.php?id=2">Drame</a>
     </nav>
 
-    <form action="search.php" method="get" class="search">
+    <form action="recherche.php" method="get" class="search">
         <input type="search" name="q" placeholder="Titre ou réalisateur" required>
         <button type="submit" aria-label="Rechercher">🔍</button>
     </form>
 
     <nav class="nav-user">
         <?php if ($estConnecte): ?>
-            <a href="cart.php">Panier</a>
+            <a href="panier.php">Panier</a>
             <a href="profile.php">Profil</a>
-            <a href="logout.php">Déconnexion</a>
+            <a href="deconnexion.php">Déconnexion</a>
         <?php else: ?>
-            <a href="login.php">Connexion</a>
-            <a href="register.php">Inscription</a>
+            <a href="connexion.php">Connexion</a>
+            <a href="inscription.php">Inscription</a>
         <?php endif; ?>
     </nav>
 </header>

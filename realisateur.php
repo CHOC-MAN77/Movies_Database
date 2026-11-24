@@ -35,7 +35,7 @@ require './includes/header.php';
                 <h3><?= htmlspecialchars($film['title']) ?></h3>
             </a>
             <p><?= number_format($film['price'], 2, ',', ' ') ?> €</p>
-            <form action="cart_add.php" method="post">
+            <form action="ajout_panier.php" method="post">
                 <input type="hidden" name="movie_id" value="<?= $film['id'] ?>">
                 <button type="submit">Ajouter au panier</button>
             </form>
