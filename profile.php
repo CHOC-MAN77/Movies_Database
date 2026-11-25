@@ -48,7 +48,7 @@ $requete = $pdo->prepare("SELECT nom, email FROM utilisateurs WHERE id_utilisate
 $requete->execute([$idUtilisateur]);
 $utilisateur = $requete->fetch();
 
-// Les films achetés, du plus récent au plus ancien (prix payé au moment de l'achat)
+// On affiche les films achetés, du plus récent au plus ancien (prix payé au moment de l'achat)
 $requete = $pdo->prepare("SELECT films.id_film, films.titre, films.image, achats.prix, achats.achete_le
                           FROM achats
                           JOIN films ON films.id_film = achats.id_film

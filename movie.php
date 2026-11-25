@@ -5,8 +5,8 @@ $pdo = getDbConnection();
 // On récupère l'id du film dans l'URL (0 s'il est absent)
 $id = (int) ($_GET['id'] ?? 0);
 
-// Le film, avec le nom de son réalisateur et de sa catégorie
-// Avec JOIN on va chercher le nom dans les tables realisateurs et categories
+// On récupère le film avec le nom de son réalisateur et de sa catégorie.
+// La table films ne contient que leurs numéros (id), donc on fait un JOIN pour aller chercher les noms dans les tables realisateurs et categories.
 $requete = $pdo->prepare("SELECT f.id_film, f.titre, f.prix, f.image, f.id_realisateur,
                                  r.nom AS realisateur, c.nom AS categorie
                           FROM films f
@@ -22,14 +22,14 @@ if (!$film) {
     exit;
 }
 
-// Les acteurs du film, grâce à la table de liaison films_acteurs
+// On affiche les acteurs du film, grâce à la table de liaison films_acteurs
 $requete = $pdo->prepare("SELECT a.nom
                           FROM acteurs a
                           JOIN films_acteurs fa ON fa.id_acteur = a.id_acteur
                           WHERE fa.id_film = ?");
 $requete->execute([$id]);
 
-// On récupère une simple liste de noms
+// On récupère seulement les noms des acteurs, dans une liste simple
 $acteurs = $requete->fetchAll(PDO::FETCH_COLUMN);
 
 $titre = $film['titre'] . ' - IMDb & Co';

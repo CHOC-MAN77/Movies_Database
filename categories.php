@@ -5,7 +5,7 @@ $pdo = getDbConnection();
 // On récupère l'id de la catégorie dans l'URL (0 s'il est absent)
 $id = (int) ($_GET['id'] ?? 0);
 
-// Le nom de la catégorie (Action, Drame ou Science-fiction)
+// On affiche nom de la catégorie (Action, Drame ou Science-fiction)
 $requete = $pdo->prepare("SELECT nom FROM categories WHERE id_categorie = ?");
 $requete->execute([$id]);
 $categorie = $requete->fetch();
@@ -16,7 +16,7 @@ if (!$categorie) {
     exit;
 }
 
-// Tous les films de cette catégorie, triés par titre
+// On affiche tous les films de cette catégorie, triés par titre
 $requete = $pdo->prepare("SELECT id_film, titre, prix, image FROM films WHERE id_categorie = ? ORDER BY titre");
 $requete->execute([$id]);
 $films = $requete->fetchAll();

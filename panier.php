@@ -26,8 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['action'])) {
         $requete->execute([$idUtilisateur]);
     }
 
-    // Commander : les films passent dans les achats avec leur prix, puis le panier est vidé
+    // Quand on clique sur "commander"
     if ($_POST['action'] == "commander") {
+        // On enregistre chaque film du panier comme acheté.
+        // Le JOIN avec la table films sert à récupérer le prix du film.
         $requete = $pdo->prepare("INSERT INTO achats (id_utilisateur, id_film, prix)
                                   SELECT panier.id_utilisateur, panier.id_film, films.prix
                                   FROM panier
@@ -35,6 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['action'])) {
                                   WHERE panier.id_utilisateur = ?");
         $requete->execute([$idUtilisateur]);
 
+        //Les films sont achetés, donc on vide le panier
         $requete = $pdo->prepare("DELETE FROM panier WHERE id_utilisateur = ?");
         $requete->execute([$idUtilisateur]);
 

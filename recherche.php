@@ -8,16 +8,16 @@ if (isset($_GET['recherche'])) {
     $recherche = trim($_GET['recherche']);
 }
 
-// Films dont le titre OU le nom du réalisateur contient le texte recherché
+// On cherche les films dont le titre ou le réalisateur correspond à ce qui a été tapé
 $films = [];
 if ($recherche != "") {
-    // LIKE + % : le texte peut se trouver n'importe où dans le titre ou le nom
+    // LIKE avec % permet de trouver le mot même s'il est au milieu du texte
     $requete = $pdo->prepare("SELECT films.id_film, films.titre, films.prix, films.image, realisateurs.nom AS realisateur
                               FROM films
                               JOIN realisateurs ON realisateurs.id_realisateur = films.id_realisateur
                               WHERE films.titre LIKE ? OR realisateurs.nom LIKE ?");
 
-    // Le même texte est utilisé pour le titre et le réalisateur
+    // Il y a deux ? dans la requête, donc on donne deux fois le mot recherché
     $requete->execute(["%$recherche%", "%$recherche%"]);
     $films = $requete->fetchAll();
 }

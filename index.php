@@ -2,7 +2,7 @@
 require("./includes/db.php");
 $pdo = getDbConnection();
 
-// Les 8 derniers films ajoutés (le plus grand id_film = le plus récent)
+// On affiche les 8 derniers films ajoutés (le plus grand id_film = le plus récent)
 $films = $pdo->query("SELECT id_film, titre, prix, image FROM films ORDER BY id_film DESC LIMIT 8")->fetchAll();
 
 $titre = "Accueil - IMDb & Co";
