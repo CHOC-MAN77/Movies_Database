@@ -1,6 +1,6 @@
 /* ---------- Base ---------- */
 * {
-    box-sizing: border-box;   /* la largeur inclut le padding et la bordure */
+    box-sizing: border-box;  
 }
 
 body {

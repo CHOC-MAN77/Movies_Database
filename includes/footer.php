@@ -1,7 +1,7 @@
 </main>
 <footer class="footer">
     <div class="footer-logo">
-        <a href="index.php">IMDb &amp; Co</a>
+        <h1>IMDb & Co</h1>
     </div>
 
     <div class="footer-links">
