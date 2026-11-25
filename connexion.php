@@ -3,7 +3,7 @@ session_start();
 require("./includes/db.php");
 $pdo = getDbConnection();
 
-if (isset($_SESSION['user_id'])) {
+if (isset($_SESSION['id_utilisateur'])) {
     header("Location: index.php");
     exit;
 }
@@ -16,15 +16,18 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     $motDePasse = $_POST['mot_de_passe'];
 
     // On cherche l'utilisateur par son email
-    $requete = $pdo->prepare("SELECT id, name, password_hash FROM users WHERE email = ?");
+    $requete = $pdo->prepare("SELECT id_utilisateur, nom, mot_de_passe_hash FROM utilisateurs WHERE email = ?");
     $requete->execute([$email]);
     $utilisateur = $requete->fetch();
 
-    // On vérifie le mot de passe avec le hash enregistré
-    if ($utilisateur && password_verify($motDePasse, $utilisateur['password_hash'])) {
+    // On compare le mot de passe tapé avec le hash enregistré
+    if ($utilisateur && password_verify($motDePasse, $utilisateur['mot_de_passe_hash'])) {
+        // Nouvel identifiant de session pour éviter le vol de session
         session_regenerate_id(true);
-        $_SESSION['user_id'] = $utilisateur['id'];
-        $_SESSION['user_name'] = $utilisateur['name'];
+
+        // On garde l'utilisateur en session : il est maintenant connecté
+        $_SESSION['id_utilisateur'] = $utilisateur['id_utilisateur'];
+        $_SESSION['nom_utilisateur'] = $utilisateur['nom'];
         header("Location: index.php");
         exit;
     } else {
@@ -32,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     }
 }
 
-$titre = "Connexion - CinéVillage";
+$titre = "Connexion - IMDb & Co";
 require("./includes/header.php");
 ?>
 

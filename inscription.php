@@ -4,7 +4,7 @@ require("./includes/db.php");
 $pdo = getDbConnection();
 
 // Déjà connecté : pas besoin de s'inscrire
-if (isset($_SESSION['user_id'])) {
+if (isset($_SESSION['id_utilisateur'])) {
     header("Location: index.php");
     exit;
 }
@@ -33,30 +33,30 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         $erreurs[] = "Les deux mots de passe ne sont pas identiques.";
     }
 
-    // L'email est-il déjà utilisé ?
+    // On vérifie si l'email est déjà utilisé
     if (count($erreurs) == 0) {
-        $requete = $pdo->prepare("SELECT id FROM users WHERE email = ?");
+        $requete = $pdo->prepare("SELECT id_utilisateur FROM utilisateurs WHERE email = ?");
         $requete->execute([$email]);
         if ($requete->fetch()) {
             $erreurs[] = "Cet email est déjà utilisé.";
         }
     }
 
-    // Tout est bon : on crée le compte
+    // Tout est bon, on crée le compte (le mot de passe est enregistré haché, jamais en clair)
     if (count($erreurs) == 0) {
         $hash = password_hash($motDePasse, PASSWORD_DEFAULT);
-        $requete = $pdo->prepare("INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)");
+        $requete = $pdo->prepare("INSERT INTO utilisateurs (nom, email, mot_de_passe_hash) VALUES (?, ?, ?)");
         $requete->execute([$nom, $email, $hash]);
 
         // On connecte directement le nouvel utilisateur
-        $_SESSION['user_id'] = $pdo->lastInsertId();
-        $_SESSION['user_name'] = $nom;
+        $_SESSION['id_utilisateur'] = $pdo->lastInsertId();
+        $_SESSION['nom_utilisateur'] = $nom;
         header("Location: index.php");
         exit;
     }
 }
 
-$titre = "Inscription - CinéVillage";
+$titre = "Inscription - IMDb & Co";
 require("./includes/header.php");
 ?>
 
@@ -83,7 +83,7 @@ require("./includes/header.php");
         <button type="submit">S'inscrire</button>
     </form>
 
-    <p>Déjà un compte ? <a href="login.php">Se connecter</a></p>
+    <p>Déjà un compte ? <a href="connexion.php">Se connecter</a></p>
 </section>
 
 <?php require("./includes/footer.php"); ?>

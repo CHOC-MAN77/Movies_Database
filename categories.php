@@ -1,48 +1,43 @@
+<?php
+require("./includes/db.php");
+$pdo = getDbConnection();
 
-
-
-<?php require("./includes/db.php");
-
-    $pdo = getDbConnection();
-    
-
-// On Récupère l'id du film dans l'URL (0 s'il est absent)
+// On récupère l'id de la catégorie dans l'URL (0 s'il est absent)
 $id = (int) ($_GET['id'] ?? 0);
 
-//La catégorie
-$stmt = $pdo->prepare('SELECT name FROM categories WHERE id = ?');
-$stmt->execute([$id]);
-$categorie = $stmt->fetch();
+// Le nom de la catégorie (Action, Drame ou Science-fiction)
+$requete = $pdo->prepare("SELECT nom FROM categories WHERE id_categorie = ?");
+$requete->execute([$id]);
+$categorie = $requete->fetch();
 
-//Si la Catégorie est introuvable : retour à l'accueil
+// Si la catégorie est introuvable on retourne à l'accueil
 if (!$categorie) {
-    header('Location: index.php');
+    header("Location: index.php");
     exit;
 }
 
-//Les films de de lacatégorie
-$stmt = $pdo->prepare('SELECT id, title, price, image FROM movies WHERE category_id = ? ORDER BY title');
-$stmt->execute([$id]);
-$films = $stmt->fetchAll();
+// Tous les films de cette catégorie, triés par titre
+$requete = $pdo->prepare("SELECT id_film, titre, prix, image FROM films WHERE id_categorie = ? ORDER BY titre");
+$requete->execute([$id]);
+$films = $requete->fetchAll();
 
-$titre = $categorie['name'] . ' - CinéVillage';
-
-require("./includes/header.php"); 
+$titre = $categorie['nom'] . ' - IMDb & Co';
+require("./includes/header.php");
 ?>
 
-    <section>
-    <h1><?= htmlspecialchars($categorie['name']) ?></h1>
-    
+<section>
+    <h1><?= htmlspecialchars($categorie['nom']) ?></h1>
+
     <div class="films">
         <?php foreach ($films as $film): ?>
             <article class="film">
-                <a href="movie.php?id=<?= $film['id'] ?>">
-                    <img src="images/<?= htmlspecialchars($film['image']) ?>" alt="<?= htmlspecialchars($film['title']) ?>">
-                    <h3><?= htmlspecialchars($film['title']) ?></h3>
+                <a href="movie.php?id=<?= $film['id_film'] ?>">
+                    <img src="images/<?= htmlspecialchars($film['image']) ?>" alt="<?= htmlspecialchars($film['titre']) ?>">
+                    <h3><?= htmlspecialchars($film['titre']) ?></h3>
                 </a>
-                <p><?= number_format($film['price'], 2, ',', ' ') ?> €</p>
+                <p><?= number_format($film['prix'], 2, ',', ' ') ?> €</p>
                 <form action="ajout_panier.php" method="post">
-                    <input type="hidden" name="movie_id" value="<?= $film['id'] ?>">
+                    <input type="hidden" name="id_film" value="<?= $film['id_film'] ?>">
                     <button type="submit">Ajouter au panier</button>
                 </form>
             </article>

@@ -5,38 +5,38 @@ $pdo = getDbConnection();
 // L'id du réalisateur dans l'URL
 $id = (int) ($_GET['id'] ?? 0);
 
-// Le réalisateur
-$stmt = $pdo->prepare('SELECT name FROM directors WHERE id = ?');
-$stmt->execute([$id]);
-$realisateur = $stmt->fetch();
+// Le nom du réalisateur
+$requete = $pdo->prepare("SELECT nom FROM realisateurs WHERE id_realisateur = ?");
+$requete->execute([$id]);
+$realisateur = $requete->fetch();
 
-// Si le Réalisateur est introuvable : retour à l'accueil
+// Si le réalisateur introuvable alor retour à l'accueil
 if (!$realisateur) {
-    header('Location: index.php');
+    header("Location: index.php");
     exit;
 }
 
-// Tous ses films
-$stmt = $pdo->prepare('SELECT id, title, price, image FROM movies WHERE director_id = ? ORDER BY title');
-$stmt->execute([$id]);
-$films = $stmt->fetchAll();
+// Tous les films du réalisateur, triés par titre
+$requete = $pdo->prepare("SELECT id_film, titre, prix, image FROM films WHERE id_realisateur = ? ORDER BY titre");
+$requete->execute([$id]);
+$films = $requete->fetchAll();
 
-$titre = 'Films de ' . $realisateur['name'] . ' - CinéVillage';
+$titre = 'Films de ' . $realisateur['nom'] . ' - IMDb & Co';
 require './includes/header.php';
 ?>
 
-<h1>Films de <?= htmlspecialchars($realisateur['name']) ?></h1>
+<h1>Films de <?= htmlspecialchars($realisateur['nom']) ?></h1>
 
 <div class="films">
     <?php foreach ($films as $film): ?>
         <article class="film">
-            <a href="movie.php?id=<?= $film['id'] ?>">
-                <img src="images/<?= htmlspecialchars($film['image']) ?>" alt="<?= htmlspecialchars($film['title']) ?>">
-                <h3><?= htmlspecialchars($film['title']) ?></h3>
+            <a href="movie.php?id=<?= $film['id_film'] ?>">
+                <img src="images/<?= htmlspecialchars($film['image']) ?>" alt="<?= htmlspecialchars($film['titre']) ?>">
+                <h3><?= htmlspecialchars($film['titre']) ?></h3>
             </a>
-            <p><?= number_format($film['price'], 2, ',', ' ') ?> €</p>
+            <p><?= number_format($film['prix'], 2, ',', ' ') ?> €</p>
             <form action="ajout_panier.php" method="post">
-                <input type="hidden" name="movie_id" value="<?= $film['id'] ?>">
+                <input type="hidden" name="id_film" value="<?= $film['id_film'] ?>">
                 <button type="submit">Ajouter au panier</button>
             </form>
         </article>
