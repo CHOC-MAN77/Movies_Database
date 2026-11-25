@@ -112,5 +112,5 @@ Pendant le développement, j'ai également utilisé quelques fonctions PHP pour 
 - Il faut être connecté pour accéder au panier et au profil.
 
 ## Auteur
-
+Lien du dépot GitHub : github.com/CHOC-MAN77/Movies_Database
 Athanase NGAIPORO-YAGBENGUE
